@@ -1,0 +1,30 @@
+férias|No Portal RH, abra Férias, indique o período com 30 dias de antecedência e acompanhe a aprovação da liderança.
+atestado ausência falta|Avise a liderança e anexe o comprovante em RH > Ausências em até dois dias úteis.
+ponto|Solicite a correção em RH > Ponto, informando a data e o horário correto.
+holerite contracheque|Abra RH > Pagamentos e selecione o mês para baixar o PDF.
+benefícios|Consulte RH > Benefícios e abra um pedido de alteração até o dia 15.
+endereço|Envie o comprovante em RH > Cadastro e confirme os dados atualizados.
+senha|Use Esqueci minha senha na tela de login e siga o link enviado ao e-mail corporativo.
+notebook equipamento computador|Abra TI > Equipamentos e anexe a aprovação do gestor.
+acesso permissões|Em TI > Acessos, selecione o sistema e o perfil e informe a justificativa.
+chamado suporte|Abra TI > Suporte, descreva o erro e informe o patrimônio do dispositivo.
+vpn|Solicite a habilitação em TI > VPN e siga as orientações da equipe.
+software programa|Informe o aplicativo e a finalidade em TI > Software para avaliação da licença.
+reembolso|Em Financeiro > Despesas, anexe a nota fiscal e informe o centro de custo em até cinco dias úteis após a despesa.
+adiantamento|Solicite em Financeiro > Antecipações com sete dias úteis de antecedência.
+fatura|Envie a fatura em Financeiro > Contas com o número do pedido.
+orçamento|Use Financeiro > Planejamento e identifique o projeto e o valor estimado.
+cartão|Solicite o cartão corporativo em Financeiro > Cartões com aprovação da diretoria.
+quilometragem|Informe origem, destino e distância em Financeiro > Deslocamentos.
+sala reunião|Em Agenda > Salas, escolha o horário disponível e confirme a reserva.
+crachá|Registre a perda na recepção e solicite segunda via em Administração > Identificação.
+estacionamento|Cadastre a placa em Administração > Vagas e aguarde confirmação.
+visitante visitantes|Cadastre a visita em Recepção > Agenda antes da chegada.
+material materiais|Envie a lista e as quantidades em Administração > Almoxarifado.
+manutenção|Informe o local e descreva o problema em Administração > Instalações.
+curso cursos inscrição|Abra Academia > Catálogo, escolha a turma e confirme a inscrição.
+certificado|Após concluir o curso, abra Academia > Certificados e baixe o documento.
+treinamento|Peça uma nova turma em Academia > Demandas e informe a quantidade de participantes.
+mentoria|Escolha um mentor em Academia > Mentoria e solicite um horário.
+biblioteca|Pesquise a obra em Academia > Biblioteca e selecione Empréstimo.
+avaliação|Abra Academia > Avaliações e responda ao questionário da turma.

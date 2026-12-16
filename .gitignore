@@ -1,0 +1,10 @@
+.env
+.env.*
+*.sqlite*
+*.db
+*.log
+*.cmd
+*.bat
+*.exe
+*.zip
+node_modules/

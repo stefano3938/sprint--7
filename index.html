@@ -1,0 +1,28 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EnterBot</title>
+<style>body{margin:auto;background:#eef4fc;color:#102748;font:16px/1.6 Segoe UI,Arial}header{background:#092245;color:white;padding:22px 6%;font-size:22px}main{max-width:800px;margin:6vh auto;padding:16px}h1{font-size:40px;letter-spacing:-1px}small{color:#526889}article,details,form{background:white;padding:22px;border-radius:16px;margin:14px 0;overflow-wrap:anywhere}input,button{padding:12px;border:1px solid #cad9ef;border-radius:10px;font:inherit;max-width:90%}input{width:70%}button{background:#1255cc;color:white;cursor:pointer}nav button{background:#dce9ff;color:#194b9a;margin:4px}summary{cursor:pointer;font-weight:bold}p{white-space:pre-wrap}</style>
+<header>◈ &nbsp; EnterBot</header><main><small>FORD ENTER IA · SPRINT 07 &nbsp; / &nbsp; <span id="state"></span></small><h1>Como posso ajudar?</h1>
+<nav><button>Como solicitar férias?</button><button>Preciso de um notebook</button><button>Como pedir reembolso?</button></nav>
+<form><input id="q" required minlength="3" maxlength="500" placeholder="Pergunte sobre um procedimento…"> <button>Enviar ↗</button><br><small id="msg">Use dados fictícios. As perguntas ficam no histórico local.</small></form>
+<section id="result"></section>
+<details open><summary>Integrações desta sessão</summary><p>O Gemini recebe a pergunta e o procedimento. O Make recebe o atendimento completo. As credenciais ficam na memória até reiniciar o servidor.</p><br><label for="k"><b>1. Chave do Gemini</b></label><br><input autocomplete="off" id="k" type="password" placeholder="Chave Gemini"><br><label for="h">2. Webhook do Make (opcional)</label><br><input id="h" type="password" placeholder="Webhook Make"><button id="save">Aplicar</button><p role="status" id="aviso"></p></details>
+<details><summary id="stats">Histórico</summary><div id="hist"></div></details><small>Stefano Morosini · Professor Bruno · Base fictícia</small></main>
+<script>if(location.port==="8787")location.replace("http://127.0.0.1:8789/");
+const get=id=>document.getElementById(id),post=(url,data)=>fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(r=>r.json())
+function card(x){let a=document.createElement('article');for(let [tag,t] of [['strong',x.pergunta],['p',x.resposta],['small',[x.protocolo,x.fonte,x.modo,x.ms+' ms','Make '+x.make].join(' · ')]]){let n=document.createElement(tag);n.textContent=t;a.append(n)}return a}
+async function load(){let {rows,ia,make}=await fetch('/log').then(r=>r.json());get('state').textContent=(ia?'Gemini configurado':'Modo local')+' · '+(make?'Make configurado':'Make desligado');get('stats').textContent='Últimos atendimentos ('+rows.length+') · '+rows.filter(x=>x.modo==='Revisão').length+' para revisão';get('hist').replaceChildren(...rows.map(card))}
+get('save').onclick=async()=>{
+ const k=get('k').value.trim(),h=get('h').value.trim(),a=get('aviso')
+ if(!k&&!h){a.textContent='Nenhuma alteração. Preencha a chave no primeiro campo.';return}
+ if(k.startsWith('http')||h&&!h.startsWith('https://hook.')){a.textContent='Confira a ordem dos campos. A chave vai no primeiro.';return}
+ try{const x=await post('/config',{k,h});if(x.erro){a.textContent=x.erro;return}
+ get('k').value=get('h').value='';await load()
+ a.textContent=k?'Chave recebida. Testando a pergunta sobre férias…':'Webhook configurado.'
+ if(k){get('q').value='Com quantos dias de antecedência peço férias?';await form.onsubmit({preventDefault(){}});a.textContent=document.querySelector('#result small')?.textContent||'Confira a conexão.'}
+ }catch{a.textContent='Falha ao conectar ao servidor.'}
+}
+get('k').onkeydown=e=>{if(e.key==='Enter')get('save').click()}
+const form=document.querySelector('form')
+form.onsubmit=async e=>{e.preventDefault();let btn=form.querySelector('button');if(btn.disabled)return;btn.disabled=true;get('msg').textContent='Consultando…';try{let x=await post('/ask',{q:get('q').value});get('msg').textContent=x.erro||'Atendimento registrado';if(!x.erro){get('result').replaceChildren(card(x));get('q').value='';await load()}}catch{get('msg').textContent='Verifique o servidor local.'}finally{btn.disabled=false}}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{get('q').value=b.textContent;form.requestSubmit()});load()
+</script></html>
+
